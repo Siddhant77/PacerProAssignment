@@ -1,0 +1,9 @@
+// read logs from webapplication _sourceCategory
+// extarct endpoint and response _time according to required value
+// check for 5 delays every 10 mins
+
+_sourceCategory=webapplication
+| parse "endpoints=* response_time=*ms" as endpoints, response_time
+| where endpoints="/api/data" and response_time > 3000
+| count by _timeslice 10m
+| where _count > 5
